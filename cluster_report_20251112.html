@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <title>2025-11-12 集群巡检报告</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+    body {
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: #f6f7fb;
+      color: #1f2430;
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      color: #0f172a;
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin-top: 0;
+    }
+    section {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-radius: 10px;
+      color: #ffffff;
+      padding: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .stat-card h4 {
+      margin: 0 0 8px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .stat-card p {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      background: #ffffff;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 14px;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+    tbody tr:nth-child(odd) {
+      background: #f8fafc;
+    }
+    details {
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 12px 0 16px;
+      background: #f9fafb;
+    }
+    details > summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .note {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+    .highlight-positive {
+      color: #15803d;
+      font-weight: 600;
+    }
+    .highlight-negative {
+      color: #b91c1c;
+      font-weight: 600;
+    }
+    .two-column {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    footer {
+      text-align: center;
+      color: #64748b;
+      margin-top: 32px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>2025-11-12 集群巡检报告</h1>
+    <p class="note">数据来源：阿里云 RDS 实例 rm-bp1wbvmk4tsrclg36no.mysql.rds.aliyuncs.com，库 db_bj_1_cluster_info，表 cluster_info_20251112 与 cluster_info_20251111。</p>
+  </header>
+
+  <section>
+    <h2>一、当天集群概览（cluster_info_20251112）</h2>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <h4>集群垃圾率</h4>
+        <p>2.12%</p>
+        <small>总过期数据 1,750,318,323 MB / 总物理数据 82,456,668,452 MB</small>
+      </div>
+      <div class="stat-card">
+        <h4>物理空间使用率</h4>
+        <p>78.63%</p>
+        <small>物理数据 78,636.81 TB / 总容量 100,009.43 TB</small>
+      </div>
+      <div class="stat-card">
+        <h4>逻辑占用率 100%</h4>
+        <p>50 台</p>
+        <small>共 232 台机器</small>
+      </div>
+      <div class="stat-card">
+        <h4>集群总权重</h4>
+        <p>1,390,165</p>
+        <small>所有机器 weight 之和</small>
+      </div>
+    </div>
+
+    <h3>1. 垃圾率（expired_ratio）</h3>
+    <p>整体垃圾率为 <strong>2.12%</strong>，主要集中在 10% 以下，无机器超过 30%。</p>
+    <table>
+      <thead>
+        <tr>
+          <th>垃圾率区间</th>
+          <th>机器数量</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0% - 5%</td><td>221</td></tr>
+        <tr><td>5% - 10%</td><td>11</td></tr>
+        <tr><td>10% - 15%</td><td>0</td></tr>
+        <tr><td>15% - 20%</td><td>0</td></tr>
+        <tr><td>20% - 25%</td><td>0</td></tr>
+        <tr><td>25% - 30%</td><td>0</td></tr>
+        <tr><td>&ge; 30%</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>垃圾率超过 10% 的机器（0 台，点击展开）</summary>
+      <p>当前没有机器垃圾率超过 10%，无需额外处理。</p>
+    </details>
+
+    <h3>2. 物理使用率（used_ratio）</h3>
+    <p>集群整体物理使用率 <strong>78.63%</strong>，各机房物理数据总量及使用率如下：</p>
+    <table>
+      <thead>
+        <tr>
+          <th>zone_id</th>
+          <th>物理数据 TB</th>
+          <th>总容量 TB</th>
+          <th>物理使用率</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>6,546.40</td><td>8,270.12</td><td>79.16%</td></tr>
+        <tr><td>1</td><td>6,559.65</td><td>8,342.82</td><td>78.63%</td></tr>
+        <tr><td>2</td><td>6,540.71</td><td>8,186.48</td><td>79.90%</td></tr>
+        <tr><td>3</td><td>6,551.27</td><td>8,439.45</td><td>77.63%</td></tr>
+        <tr><td>4</td><td>6,547.54</td><td>8,494.02</td><td>77.08%</td></tr>
+        <tr><td>5</td><td>6,536.44</td><td>8,475.83</td><td>77.12%</td></tr>
+        <tr><td>6</td><td>6,533.71</td><td>8,930.26</td><td>73.16%</td></tr>
+        <tr><td>7</td><td>6,557.93</td><td>7,977.31</td><td>82.21%</td></tr>
+        <tr><td>8</td><td>6,562.18</td><td>8,151.84</td><td>80.50%</td></tr>
+        <tr><td>9</td><td>6,558.27</td><td>8,181.05</td><td>80.16%</td></tr>
+        <tr><td>10</td><td>6,588.69</td><td>8,180.98</td><td>80.54%</td></tr>
+        <tr><td>11</td><td>6,554.01</td><td>8,379.27</td><td>78.22%</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead>
+        <tr>
+          <th>使用率区间</th>
+          <th>机器数量</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>&lt; 70%</td><td>26</td></tr>
+        <tr><td>70% - 75%</td><td>19</td></tr>
+        <tr><td>75% - 80%</td><td>21</td></tr>
+        <tr><td>80% - 85%</td><td>72</td></tr>
+        <tr><td>85% - 90%</td><td>43</td></tr>
+        <tr><td>90% - 95%</td><td>38</td></tr>
+        <tr><td>95% - 100%</td><td>13</td></tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>物理使用率超过 99.9% 的机器（0 台，点击展开）</summary>
+      <p>当前没有机器物理使用率超过 99.9%。</p>
+    </details>
+
+    <h3>3. 逻辑使用率（log_used_ratio）</h3>
+    <p>逻辑使用率高位机器集中在 95% 以上，其中 50 台达到 100%。</p>
+    <table>
+      <thead>
+        <tr>
+          <th>逻辑使用率区间</th>
+          <th>机器数量</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>&lt; 90%</td><td>1</td></tr>
+        <tr><td>90% - 95%</td><td>2</td></tr>
+        <tr><td>95% - 100%</td><td>179</td></tr>
+        <tr><td>100%</td><td>50</td></tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>逻辑使用率 100% 的机器（50 台，点击展开）</summary>
+      <table>
+        <thead>
+          <tr>
+            <th>IP</th>
+            <th>zone_id</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>10.120.16.157</td><td>0</td></tr>
+          <tr><td>10.120.16.168</td><td>0</td></tr>
+          <tr><td>10.120.16.170</td><td>0</td></tr>
+          <tr><td>10.120.16.172</td><td>0</td></tr>
+          <tr><td>10.120.16.203</td><td>0</td></tr>
+          <tr><td>10.120.16.219</td><td>0</td></tr>
+          <tr><td>10.120.16.220</td><td>0</td></tr>
+          <tr><td>10.120.16.221</td><td>0</td></tr>
+          <tr><td>10.120.16.230</td><td>0</td></tr>
+          <tr><td>10.120.19.101</td><td>0</td></tr>
+          <tr><td>10.120.19.104</td><td>0</td></tr>
+          <tr><td>10.120.19.106</td><td>0</td></tr>
+          <tr><td>10.120.19.73</td><td>0</td></tr>
+          <tr><td>10.120.11.222</td><td>1</td></tr>
+          <tr><td>10.120.11.223</td><td>1</td></tr>
+          <tr><td>10.120.11.225</td><td>1</td></tr>
+          <tr><td>10.120.11.232</td><td>1</td></tr>
+          <tr><td>10.120.11.235</td><td>1</td></tr>
+          <tr><td>10.120.13.2</td><td>1</td></tr>
+          <tr><td>10.120.13.42</td><td>1</td></tr>
+          <tr><td>10.120.13.7</td><td>1</td></tr>
+          <tr><td>10.120.18.235</td><td>1</td></tr>
+          <tr><td>10.120.12.3</td><td>2</td></tr>
+          <tr><td>10.120.12.32</td><td>2</td></tr>
+          <tr><td>10.120.12.34</td><td>2</td></tr>
+          <tr><td>10.120.12.37</td><td>2</td></tr>
+          <tr><td>10.120.12.6</td><td>2</td></tr>
+          <tr><td>10.120.12.79</td><td>2</td></tr>
+          <tr><td>10.144.29.170</td><td>7</td></tr>
+          <tr><td>10.144.29.171</td><td>7</td></tr>
+          <tr><td>10.144.29.31</td><td>7</td></tr>
+          <tr><td>10.144.29.32</td><td>7</td></tr>
+          <tr><td>10.144.84.143</td><td>8</td></tr>
+          <tr><td>10.160.12.153</td><td>9</td></tr>
+          <tr><td>10.160.12.155</td><td>9</td></tr>
+          <tr><td>10.160.12.167</td><td>9</td></tr>
+          <tr><td>10.160.59.1</td><td>9</td></tr>
+          <tr><td>10.160.59.27</td><td>9</td></tr>
+          <tr><td>10.160.59.33</td><td>9</td></tr>
+          <tr><td>10.160.37.132</td><td>10</td></tr>
+          <tr><td>10.160.37.145</td><td>10</td></tr>
+          <tr><td>10.160.37.147</td><td>10</td></tr>
+          <tr><td>10.160.37.149</td><td>10</td></tr>
+          <tr><td>10.160.37.81</td><td>10</td></tr>
+          <tr><td>10.160.37.83</td><td>10</td></tr>
+          <tr><td>10.160.57.146</td><td>10</td></tr>
+          <tr><td>10.160.57.164</td><td>10</td></tr>
+          <tr><td>10.160.58.24</td><td>10</td></tr>
+          <tr><td>10.160.13.31</td><td>11</td></tr>
+          <tr><td>10.160.21.79</td><td>11</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <h3>4. 权重（weight）</h3>
+    <p>集群总权重为 <strong>1,390,165</strong>，权重主要集中在 5,000-9,999 区间。</p>
+    <table>
+      <thead>
+        <tr>
+          <th>权重区间</th>
+          <th>机器数量</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0 - 4,999</td><td>48</td></tr>
+        <tr><td>5,000 - 9,999</td><td>184</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead>
+        <tr>
+          <th>zone_id</th>
+          <th>权重合计</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>143,985</td></tr>
+        <tr><td>1</td><td>136,234</td></tr>
+        <tr><td>2</td><td>115,161</td></tr>
+        <tr><td>3</td><td>106,197</td></tr>
+        <tr><td>4</td><td>101,592</td></tr>
+        <tr><td>5</td><td>101,119</td></tr>
+        <tr><td>6</td><td>121,658</td></tr>
+        <tr><td>7</td><td>89,113</td></tr>
+        <tr><td>8</td><td>137,960</td></tr>
+        <tr><td>9</td><td>101,261</td></tr>
+        <tr><td>10</td><td>143,222</td></tr>
+        <tr><td>11</td><td>92,663</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>二、两日变化对比（2025-11-11 vs 2025-11-12）</h2>
+    <div class="two-column">
+      <div>
+        <h3>1. 集群垃圾率与物理使用率</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>指标</th>
+              <th>2025-11-11</th>
+              <th>2025-11-12</th>
+              <th>变化值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>垃圾率</td>
+              <td>3.66%</td>
+              <td>2.12%</td>
+              <td class="highlight-positive">-1.54 pp</td>
+            </tr>
+            <tr>
+              <td>物理使用率</td>
+              <td>91.02%</td>
+              <td>78.63%</td>
+              <td class="highlight-positive">-12.39 pp</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">pp 表示百分点。</p>
+      </div>
+      <div>
+        <h3>2. 逻辑使用率 100% 机器数</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>机器数量</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2025-11-11</td><td>104</td></tr>
+            <tr><td>2025-11-12</td><td>50</td></tr>
+          </tbody>
+        </table>
+        <p>减少 <span class="highlight-positive">54 台</span> 达到 100% 逻辑使用率，风险显著缓解。</p>
+      </div>
+    </div>
+
+    <h3>3. 各机房权重变化</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>zone_id</th>
+          <th>2025-11-11 权重</th>
+          <th>2025-11-12 权重</th>
+          <th>变化值</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>95,307</td><td>143,985</td><td class="highlight-positive">+48,678</td></tr>
+        <tr><td>1</td><td>95,733</td><td>136,234</td><td class="highlight-positive">+40,501</td></tr>
+        <tr><td>2</td><td>104,278</td><td>115,161</td><td class="highlight-positive">+10,883</td></tr>
+        <tr><td>3</td><td>110,203</td><td>106,197</td><td class="highlight-negative">-4,006</td></tr>
+        <tr><td>4</td><td>119,530</td><td>101,592</td><td class="highlight-negative">-17,938</td></tr>
+        <tr><td>5</td><td>115,144</td><td>101,119</td><td class="highlight-negative">-14,025</td></tr>
+        <tr><td>6</td><td>100,301</td><td>121,658</td><td class="highlight-positive">+21,357</td></tr>
+        <tr><td>7</td><td>119,279</td><td>89,113</td><td class="highlight-negative">-30,166</td></tr>
+        <tr><td>8</td><td>0</td><td>137,960</td><td class="highlight-positive">+137,960</td></tr>
+        <tr><td>9</td><td>0</td><td>101,261</td><td class="highlight-positive">+101,261</td></tr>
+        <tr><td>10</td><td>0</td><td>143,222</td><td class="highlight-positive">+143,222</td></tr>
+        <tr><td>11</td><td>0</td><td>92,663</td><td class="highlight-positive">+92,663</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4. 磁盘数量变化（仅列出有变化的 IP）</h3>
+    <details>
+      <summary>共 27 台机器磁盘数量发生变化（点击展开查看明细）</summary>
+      <table>
+        <thead>
+          <tr>
+            <th>IP</th>
+            <th>2025-11-11 磁盘数</th>
+            <th>2025-11-12 磁盘数</th>
+            <th>变化</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>10.120.10.35</td><td>24</td><td>23</td><td>-1</td></tr>
+          <tr><td>10.120.12.33</td><td>19</td><td>18</td><td>-1</td></tr>
+          <tr><td>10.120.12.34</td><td>23</td><td>22</td><td>-1</td></tr>
+          <tr><td>10.120.16.221</td><td>23</td><td>22</td><td>-1</td></tr>
+          <tr><td>10.120.18.169</td><td>36</td><td>35</td><td>-1</td></tr>
+          <tr><td>10.120.18.235</td><td>17</td><td>16</td><td>-1</td></tr>
+          <tr><td>10.120.19.101</td><td>22</td><td>21</td><td>-1</td></tr>
+          <tr><td>10.120.19.104</td><td>17</td><td>15</td><td>-2</td></tr>
+          <tr><td>10.120.19.73</td><td>28</td><td>27</td><td>-1</td></tr>
+          <tr><td>10.120.29.144</td><td>21</td><td>19</td><td>-2</td></tr>
+          <tr><td>10.120.29.153</td><td>30</td><td>29</td><td>-1</td></tr>
+          <tr><td>10.120.6.66</td><td>32</td><td>31</td><td>-1</td></tr>
+          <tr><td>10.120.6.68</td><td>28</td><td>27</td><td>-1</td></tr>
+          <tr><td>10.120.6.76</td><td>31</td><td>29</td><td>-2</td></tr>
+          <tr><td>10.144.28.165</td><td>36</td><td>35</td><td>-1</td></tr>
+          <tr><td>10.144.29.41</td><td>35</td><td>34</td><td>-1</td></tr>
+          <tr><td>10.144.29.43</td><td>36</td><td>35</td><td>-1</td></tr>
+          <tr><td>10.144.83.138</td><td>26</td><td>25</td><td>-1</td></tr>
+          <tr><td>10.144.83.140</td><td>29</td><td>28</td><td>-1</td></tr>
+          <tr><td>10.144.83.141</td><td>31</td><td>30</td><td>-1</td></tr>
+          <tr><td>10.144.83.147</td><td>28</td><td>27</td><td>-1</td></tr>
+          <tr><td>10.144.83.149</td><td>31</td><td>30</td><td>-1</td></tr>
+          <tr><td>10.144.84.11</td><td>23</td><td>22</td><td>-1</td></tr>
+          <tr><td>10.160.21.79</td><td>28</td><td>27</td><td>-1</td></tr>
+          <tr><td>10.160.37.147</td><td>24</td><td>23</td><td>-1</td></tr>
+          <tr><td>10.160.60.161</td><td>35</td><td>34</td><td>-1</td></tr>
+          <tr><td>10.78.26.22</td><td>36</td><td>35</td><td>-1</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <h3>5. block_count 总量</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>日期</th>
+          <th>block_count 总数</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>2025-11-11</td><td>154,167,880</td></tr>
+        <tr><td>2025-11-12</td><td>154,547,247</td></tr>
+      </tbody>
+    </table>
+    <p>总 block 数增加 <span class="highlight-positive">379,367</span>，需要关注质量及扩容影响。</p>
+  </section>
+
+  <footer>
+    <p>生成时间：2025-11-12</p>
+  </footer>
+</body>
+</html>
+
